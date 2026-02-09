@@ -125,8 +125,8 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-teal-950/80 backdrop-blur-md p-4 animate-in fade-in duration-300">
-      <div className="bg-white w-full max-w-md rounded-[48px] shadow-2xl overflow-hidden relative border border-teal-50 animate-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-teal-950/80 backdrop-blur-md p-4 animate-in fade-in duration-300 overflow-y-auto">
+      <div className="bg-white w-full max-w-md rounded-[48px] shadow-2xl overflow-hidden relative border border-teal-50 animate-in zoom-in-95 duration-300 my-8">
         <button 
           onClick={onClose}
           className="absolute top-8 right-8 text-teal-200 hover:text-teal-600 transition-colors z-10 w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center"
@@ -134,12 +134,12 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
           <i className="fas fa-times text-lg"></i>
         </button>
 
-        <div className="p-10 md:p-14">
-          <div className="text-center mb-10">
-            <div className="w-20 h-20 bg-teal-950 rounded-[28px] flex items-center justify-center shadow-xl mx-auto mb-8">
-              <i className="fas fa-user-lock text-white text-3xl"></i>
+        <div className="p-10 md:p-12 pb-8">
+          <div className="text-center mb-8">
+            <div className="w-16 h-16 bg-teal-950 rounded-[22px] flex items-center justify-center shadow-xl mx-auto mb-6">
+              <i className="fas fa-user-lock text-white text-2xl"></i>
             </div>
-            <h2 className="text-3xl font-black text-teal-950 mb-2 tracking-tighter uppercase">
+            <h2 className="text-3xl font-black text-teal-950 mb-2 tracking-tighter uppercase leading-none">
               {isLogin ? 'Member Login' : 'Create Account'}
             </h2>
             <p className="text-teal-400 font-bold text-[10px] uppercase tracking-widest">
@@ -147,9 +147,9 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {error && (
-              <div className="bg-red-50 text-red-600 p-5 rounded-2xl text-xs font-bold border border-red-100 animate-in shake duration-300">
+              <div className="bg-red-50 text-red-600 p-4 rounded-2xl text-[11px] font-bold border border-red-100 animate-in shake duration-300 mb-2">
                 <i className="fas fa-circle-exclamation mr-2"></i>
                 {error}
               </div>
@@ -158,7 +158,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
             {!isLogin && (
               <input 
                 type="text" required placeholder="Full Name"
-                className="w-full bg-teal-50/50 border-none rounded-2xl px-8 py-5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950"
+                className="w-full bg-teal-50/50 border-none rounded-2xl px-6 py-4.5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950 text-sm"
                 value={formData.fullName}
                 onChange={(e) => setFormData({...formData, fullName: e.target.value})}
               />
@@ -166,7 +166,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
 
             <input 
               type="email" required placeholder="Email Address"
-              className="w-full bg-teal-50/50 border-none rounded-2xl px-8 py-5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950"
+              className="w-full bg-teal-50/50 border-none rounded-2xl px-6 py-4.5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950 text-sm"
               value={formData.email}
               onChange={(e) => setFormData({...formData, email: e.target.value})}
             />
@@ -174,7 +174,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
             {!isLogin && (
               <input 
                 type="tel" required placeholder="Phone Number"
-                className="w-full bg-teal-50/50 border-none rounded-2xl px-8 py-5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950"
+                className="w-full bg-teal-50/50 border-none rounded-2xl px-6 py-4.5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950 text-sm"
                 value={formData.phone}
                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
               />
@@ -182,14 +182,14 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
 
             <input 
               type="password" required placeholder="Password"
-              className="w-full bg-teal-50/50 border-none rounded-2xl px-8 py-5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950"
+              className="w-full bg-teal-50/50 border-none rounded-2xl px-6 py-4.5 focus:ring-2 focus:ring-teal-500 transition-all font-bold text-teal-950 text-sm"
               value={formData.password}
               onChange={(e) => setFormData({...formData, password: e.target.value})}
             />
 
             <button 
               type="submit" disabled={loading}
-              className="w-full bg-teal-950 text-white py-6 rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] shadow-2xl hover:bg-teal-600 transition-all disabled:opacity-50 mt-4 flex items-center justify-center space-x-4"
+              className="w-full bg-teal-950 text-white py-5 rounded-[22px] font-black text-[11px] uppercase tracking-[0.3em] shadow-xl hover:bg-teal-600 transition-all disabled:opacity-50 mt-4 flex items-center justify-center space-x-4"
             >
               {loading ? (
                 <>
@@ -204,15 +204,19 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess }) => {
               )}
             </button>
           </form>
+        </div>
 
-          <div className="mt-10 text-center">
-            <button 
-              onClick={() => { setIsLogin(!isLogin); setError(''); }}
-              className="text-teal-400 hover:text-teal-600 text-[10px] font-black uppercase tracking-widest transition-colors"
-            >
-              {isLogin ? "No account? Sign Up Now" : "Have an account? Login Here"}
-            </button>
-          </div>
+        <div className="bg-teal-50/30 border-t border-teal-50 py-8 px-10 text-center">
+          <p className="text-teal-900/40 text-[10px] font-black uppercase tracking-widest mb-3">
+            {isLogin ? "New to Mahaveer Medical?" : "Already a clinical member?"}
+          </p>
+          <button 
+            onClick={() => { setIsLogin(!isLogin); setError(''); }}
+            className="w-full py-4 rounded-2xl bg-white border border-teal-100 text-teal-950 hover:bg-teal-950 hover:text-white transition-all text-sm font-black uppercase tracking-widest shadow-sm flex items-center justify-center space-x-3 group"
+          >
+            <span>{isLogin ? "Create New Account" : "Login to Your Portal"}</span>
+            <i className={`fas ${isLogin ? 'fa-arrow-right' : 'fa-lock'} text-xs opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all`}></i>
+          </button>
         </div>
       </div>
     </div>

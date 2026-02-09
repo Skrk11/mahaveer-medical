@@ -134,13 +134,27 @@ const Dashboard: React.FC<DashboardProps> = ({ user: initialUser, onClose, initi
             <p className="text-[10px] text-teal-500 font-black uppercase tracking-[0.2em]">Verified Session: {currentUser.fullName}</p>
           </div>
         </div>
-        <button onClick={onClose} className="w-12 h-12 rounded-full bg-teal-50/50 flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-all text-teal-300">
-          <i className="fas fa-times text-lg"></i>
+        <button onClick={onClose} className="w-12 h-12 rounded-full bg-teal-50/50 flex items-center justify-center hover:bg-teal-950 hover:text-white transition-all text-teal-300">
+          <i className="fas fa-home text-lg"></i>
         </button>
       </header>
 
       <div className="flex-grow flex flex-col md:flex-row overflow-hidden">
         <aside className="w-full md:w-80 bg-white border-r border-teal-50 p-8 flex flex-col space-y-3 shrink-0 overflow-y-auto">
+          {/* Back to Home Button at Top */}
+          <button 
+            onClick={onClose}
+            className="w-full text-left p-6 rounded-[32px] transition-all flex items-center space-x-5 group border-2 border-dashed border-teal-100 mb-6 hover:border-teal-500 hover:bg-teal-50/50"
+          >
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-teal-50 text-teal-600 transition-all group-hover:bg-teal-950 group-hover:text-white">
+              <i className="fas fa-arrow-left text-lg"></i>
+            </div>
+            <div>
+              <p className="font-black text-xs uppercase tracking-tight leading-none text-teal-950">Exit Portal</p>
+              <p className="text-[9px] text-teal-400 font-bold uppercase mt-1">Back to Website</p>
+            </div>
+          </button>
+
           {[
             { id: 'overview', icon: 'fa-grid-2', label: 'Dashboard' },
             { id: 'store', icon: 'fa-prescription-bottle-medical', label: 'Order Medicines' },
@@ -298,6 +312,13 @@ const Dashboard: React.FC<DashboardProps> = ({ user: initialUser, onClose, initi
                          <p className="text-[10px] text-teal-950 font-black uppercase tracking-widest mb-2">Pharmacy Contact</p>
                          <p className="text-lg font-black text-teal-600">093516 65165</p>
                       </div>
+                      <button 
+                        onClick={onClose}
+                        className="mt-6 w-full flex items-center justify-center space-x-3 text-[10px] font-black uppercase tracking-[0.2em] text-teal-400 hover:text-teal-950 transition-all border border-teal-100 py-4 rounded-2xl"
+                      >
+                        <i className="fas fa-arrow-left"></i>
+                        <span>Back to Home</span>
+                      </button>
                     </div>
                   </div>
                 </div>
