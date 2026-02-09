@@ -149,6 +149,13 @@ export class AuthService {
     localStorage.setItem(CART_PREFIX + userId, JSON.stringify(cart));
   }
 
+  // Fix: Added removeFromCart method to AuthService to resolve property 'removeFromCart' does not exist error.
+  static removeFromCart(userId: string, medicineId: string) {
+    const cart = this.getCart(userId);
+    const filtered = cart.filter(i => i.medicineId !== medicineId);
+    localStorage.setItem(CART_PREFIX + userId, JSON.stringify(filtered));
+  }
+
   static clearCart(userId: string) {
     localStorage.removeItem(CART_PREFIX + userId);
   }
