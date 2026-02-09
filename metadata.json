@@ -1,0 +1,8 @@
+{
+  "name": "Mahaveer Medical Stores",
+  "description": "Professional pharmacy website for Mahaveer Medical Stores in Pratapgarh, Rajasthan, featuring AI-powered health assistance, image generation, and conversational voice services.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
